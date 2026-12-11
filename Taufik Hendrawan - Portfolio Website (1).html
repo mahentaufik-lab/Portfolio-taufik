@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <!-- Viewport & Character Encoding -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taufik Hendrawan — Portfolio Website</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        // Konfigurasi tema warna Cream (#F7F4EB), Deep Navy (#1E2749), dan aksen Pastel Blue
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#F7F4EB',
+                        creamDark: '#ECE6D8',
+                        navy: '#1E2749',
+                        navyLight: '#2E3B6B',
+                        pastelBlue: '#BFD7EA',
+                        pastelBlueDeep: '#8EB8DC',
+                        pastelMint: '#C7E5DC',
+                        pastelRose: '#F3D0DC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pola titik navy khas presentasi PDF */
+        .navy-dots {
+            background-image: radial-gradient(#1E2749 2.4px, transparent 2.4px);
+            background-size: 16px 16px;
+        }
+
+        /* Pola pinwheel/segitiga navy pada halaman penutup PDF */
+        .navy-pinwheel {
+            background:
+                conic-gradient(
+                    from 0deg at 50% 50%,
+                    #1E2749 0deg 90deg,
+                    #F7F4EB 90deg 180deg,
+                    #1E2749 180deg 270deg,
+                    #F7F4EB 270deg 360deg
+                );
+        }
+
+        /* Custom scrollbar lembut */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F4EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E2749;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2E3B6B;
+        }
+
+        /* Animasi halus saat muncul */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.55s ease-out both;
+        }
+    </style>
+</head>
+<body class="bg-cream text-navy font-sans antialiased selection:bg-pastelBlue selection:text-navy overflow-x-hidden">
+
+    <!-- Hidden File Input untuk mengganti foto secara langsung di browser -->
+    <input type="file" id="photoUploadInput" accept="image/*" class="hidden">
+
+    <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-cream/95 backdrop-blur-md border-b-2 border-navy/15 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Brand Logo -->
+                <a href="#cover" class="flex items-center gap-2.5 group shrink-0">
+                    <span class="w-9 h-9 rounded-xl bg-navy text-cream flex items-center justify-center font-black text-sm tracking-tight group-hover:bg-pastelBlue group-hover:text-navy transition-colors border border-navy">
+                        TH
+                    </span>
+                    <div class="leading-tight">
+                        <span class="block font-extrabold text-sm sm:text-base tracking-tight text-navy">Taufik Hendrawan</span>
+                        <span class="block text-[11px] font-medium text-navy/65">Portfolio Presentation</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+                    <a href="#kenalan" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Kenalan</a>
+                    <a href="#skills" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Skills &amp; Tools</a>
+                    <a href="#data-analyst" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Data Analyst</a>
+                    <a href="#recruitment" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Recruitment</a>
+                    <a href="#content" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Content</a>
+                    <a href="#operations" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Operations</a>
+                    <a href="#certifications" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Certifications</a>
+                    <a href="#social" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Sosial Media</a>
+                    <a href="#contact" class="px-2.5 py-1.5 rounded-lg hover:bg-pastelBlue/50 text-navy transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Quick Action Buttons -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://drive.google.com/file/d/1EUBpu48lirSaEvNLyBXYOzCya2vpNkzC/view?usp=drivesdk"
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pastelBlue hover:bg-pastelBlueDeep text-navy font-bold text-xs border border-navy/20 transition-all">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                        <span>Lihat CV</span>
+                    </a>
+                    <a href="https://wa.me/6285172173008"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy hover:bg-navyLight text-cream font-bold text-xs transition-all shadow-sm">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5 text-pastelBlue"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi"
+                            class="xl:hidden p-2 rounded-xl border border-navy/20 bg-creamDark/60 hover:bg-pastelBlue/50 text-navy transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile / Tablet Collapsible Menu -->
+            <div id="mobileMenu" class="hidden xl:hidden pb-4 pt-2 border-t border-navy/10">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-semibold">
+                    <a href="#cover" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">01. Cover</a>
+                    <a href="#kenalan" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">02. Kenalan</a>
+                    <a href="#skills" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">03. Skills &amp; Tools</a>
+                    <a href="#data-analyst" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">04. Data Analyst</a>
+                    <a href="#recruitment" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">05. Recruitment</a>
+                    <a href="#content" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">06. Content Production</a>
+                    <a href="#operations" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">07. Operations &amp; Stock</a>
+                    <a href="#certifications" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">08. Certifications</a>
+                    <a href="#social" class="mobile-nav-link px-3 py-2 rounded-xl bg-creamDark/70 hover:bg-pastelBlue/60 text-navy">09. Sosial Media</a>
+                    <a href="#contact" class="mobile-nav-link col-span-2 sm:col-span-3 px-3 py-2 rounded-xl bg-navy text-cream text-center font-bold">10. Let's Work Together</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 1. COVER / HERO (#cover) ==================== -->
+    <section id="cover" class="relative overflow-hidden border-b-2 border-navy/15 py-12 sm:py-16 lg:py-24">
+        <!-- Dekorasi Pola Titik Navy -->
+        <div class="hidden md:block absolute top-8 left-8 w-44 h-44 navy-dots opacity-85 pointer-events-none" aria-hidden="true"></div>
+        <div class="hidden md:block absolute bottom-8 right-8 w-56 h-32 navy-dots opacity-60 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left / Center Typography & CTAs -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left animate-fade-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastelBlue/60 border border-navy/20 text-navy text-xs font-bold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-navy"></span>
+                        <span>Digital Portfolio • 2026 Edition</span>
+                    </div>
+
+                    <!-- Large Typography: Taufik PORTFOLIO -->
+                    <div class="space-y-1 select-none">
+                        <h1 class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-navy leading-none">
+                            Taufik
+                        </h1>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5">
+                            <span class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight text-navy leading-none">
+                                PORT<span class="text-pastelBlueDeep drop-shadow-[0_2px_0_#1E2749]">FOLIO</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg text-navy/80 font-medium leading-relaxed">
+                        S1 Pendidikan Bahasa Inggris (Universitas Indraprasta PGRI) • Data Analyst &amp; Software Engineering (RevoU Tech Academy) • Cross-Industry Operations, Inventory &amp; Cost Control, Talent Acquisition, dan Content Production.
+                    </p>
+
+                    <!-- Primary CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="https://drive.google.com/file/d/1EUBpu48lirSaEvNLyBXYOzCya2vpNkzC/view?usp=drivesdk"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-navy hover:bg-navyLight text-cream font-extrabold text-sm sm:text-base shadow-md transition-all border-2 border-navy">
+                            <i data-lucide="file-check-2" class="w-5 h-5 text-pastelBlue"></i>
+                            <span>Lihat CV</span>
+                            <i data-lucide="external-link" class="w-4 h-4 opacity-80"></i>
+                        </a>
+
+                        <a href="#contact"
+                           class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-pastelBlue hover:bg-pastelBlueDeep text-navy font-extrabold text-sm sm:text-base shadow-sm transition-all border-2 border-navy">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>Hubungi Saya</span>
+                        </a>
+
+                        <a href="#kenalan"
+                           class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/75 hover:bg-creamDark text-navy font-bold text-sm transition-all border-2 border-navy/25">
+                            <span>Jelajahi Profil</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Pill Badges -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2 text-xs font-semibold text-navy/80">
+                        <span class="px-3 py-1.5 rounded-xl bg-creamDark border border-navy/15">F&amp;B Operations &amp; QC</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-creamDark border border-navy/15">Inventory &amp; Cost Control</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-creamDark border border-navy/15">Data Analysis</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-creamDark border border-navy/15">Talent Acquisition</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-creamDark border border-navy/15">Content Creation</span>
+                    </div>
+                </div>
+
+                <!-- Right Graduation Back-View Photo Card -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative w-full max-w-md rounded-3xl bg-creamDark/80 border-2 border-navy p-4 sm:p-5 shadow-[6px_6px_0px_#1E2749]">
+                        <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-cream border border-navy/20 group cursor-pointer"
+                             onclick="triggerPhotoUpload('coverPhoto', 'Storykuphoto - Taufik - Unindra-02387.png')"
+                             title="Klik untuk memperbesar atau mengganti foto">
+                            <img id="coverPhoto"
+                                 src="Storykuphoto - Taufik - Unindra-02387.png"
+                                 alt="Foto Wisuda Taufik Hendrawan Tampak Belakang - Universitas Indraprasta PGRI"
+                                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                                 onerror="handleImageFallback(this, 'Cover Wisuda\nTaufik Hendrawan', '400x500')">
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-navy/90 text-cream px-3.5 py-2 rounded-xl text-[11px] font-semibold backdrop-blur-sm">
+                                <span class="truncate">Storykuphoto - Taufik - Unindra-02387.png</span>
+                                <span class="px-2 py-0.5 rounded-md bg-pastelBlue text-navy font-bold shrink-0">Ganti Foto</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 flex items-center justify-between gap-2 px-1">
+                            <button type="button"
+                                    onclick="openLightbox('coverPhoto', 'Cover — Taufik Hendrawan (Wisuda Unindra)')"
+                                    class="inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:underline">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                <span>Lihat Ukuran Penuh</span>
+                            </button>
+                            <span class="text-[11px] font-semibold text-navy/65">UNINDRA PGRI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT / KENALAN (#kenalan) ==================== -->
+    <section id="kenalan" class="relative py-16 sm:py-20 border-b-2 border-navy/15 bg-creamDark/35">
+        <!-- Pola Titik Bawah ala Halaman 2 PDF -->
+        <div class="hidden lg:block absolute bottom-0 left-0 right-0 h-24 navy-dots opacity-70 pointer-events-none" aria-hidden="true"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Graduation/Suit Portrait -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-cream border-2 border-navy p-4 shadow-[6px_6px_0px_#1E2749]">
+                        <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-creamDark/60 border border-navy/15 group cursor-pointer"
+                             onclick="triggerPhotoUpload('kenalanPhoto', 'Storykuphoto - Taufik - Unindra-02349.png')"
+                             title="Klik untuk mengganti foto profil">
+                            <img id="kenalanPhoto"
+                                 src="Storykuphoto - Taufik - Unindra-02349.png"
+                                 alt="Potret Wisuda Taufik Hendrawan dengan Kemeja Putih, Dasi, Slempang, dan Jas"
+                                 class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                                 onerror="handleImageFallback(this, 'Profil Kenalan\nTaufik Hendrawan', '420x560')">
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-navy/90 text-cream px-3.5 py-2 rounded-xl text-[11px] font-semibold">
+                                <span class="truncate">Storykuphoto - Taufik - Unindra-02349.png</span>
+                                <span class="px-2 py-0.5 rounded-md bg-pastelBlue text-navy font-bold shrink-0">Ganti Foto</span>
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between px-1">
+                            <button type="button"
+                                    onclick="openLightbox('kenalanPhoto', 'Kenalan — Taufik Hendrawan')"
+                                    class="inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:underline">
+                                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                                <span>Perbesar Foto</span>
+                            </button>
+                            <span class="text-xs font-bold text-navy/70">S1 Pendidikan Bahasa Inggris</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Profile Bio -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pastelBlue text-navy text-xs font-extrabold uppercase tracking-wider border border-navy/20">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                        <span>Profil Singkat</span>
+                    </div>
+
+                    <h2 class="text-4xl sm:text-5xl font-black tracking-tight text-navy">
+                        Kenalan
+                    </h2>
+
+                    <div class="p-6 sm:p-7 rounded-3xl bg-cream border-2 border-navy/20 shadow-sm space-y-4">
+                        <p class="text-base sm:text-lg leading-relaxed text-navy/90 font-medium">
+                            Saya merupakan lulusan <strong class="font-extrabold text-navy">S1 Pendidikan Bahasa Inggris</strong> dari <strong class="font-extrabold text-navy">Universitas Indraprasta PGRI</strong> dengan pengalaman profesional lintas industri, meliputi <span class="underline decoration-pastelBlueDeep decoration-2">F&amp;B Operations</span>, <span class="underline decoration-pastelBlueDeep decoration-2">Quality Control</span>, <span class="underline decoration-pastelBlueDeep decoration-2">Inventory &amp; Cost Control</span>, <span class="underline decoration-pastelBlueDeep decoration-2">Talent Acquisition</span>, <span class="underline decoration-pastelBlueDeep decoration-2">Tourism</span>, dan <span class="underline decoration-pastelBlueDeep decoration-2">Creative Industry</span>.
+                        </p>
+                        <p class="text-base sm:text-lg leading-relaxed text-navy/90 font-medium">
+                            Didukung latar belakang <strong class="font-extrabold text-navy">Data Analyst</strong> dan <strong class="font-extrabold text-navy">Software Engineering</strong> dari <strong class="font-extrabold text-navy">RevoU Tech Academy</strong>, saya memiliki kompetensi dalam <strong class="font-extrabold text-navy">Operational Management</strong>, <strong class="font-extrabold text-navy">Data Analysis</strong>, <strong class="font-extrabold text-navy">Leadership</strong>, <strong class="font-extrabold text-navy">Communication</strong>, dan <strong class="font-extrabold text-navy">Problem Solving</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Core Competencies Grid -->
+                    <div>
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy/65 mb-3">Kompetensi Utama</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-pastelBlue/35 border border-navy/20 flex items-center gap-2.5">
+                                <i data-lucide="settings-2" class="w-4 h-4 text-navy shrink-0"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy">Operational Management</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-pastelBlue/35 border border-navy/20 flex items-center gap-2.5">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4 text-navy shrink-0"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy">Data Analysis</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-pastelBlue/35 border border-navy/20 flex items-center gap-2.5">
+                                <i data-lucide="users" class="w-4 h-4 text-navy shrink-0"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy">Leadership</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-pastelBlue/35 border border-navy/20 flex items-center gap-2.5">
+                                <i data-lucide="languages" class="w-4 h-4 text-navy shrink-0"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy">Communication</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-pastelBlue/35 border border-navy/20 flex items-center gap-2.5 col-span-2 sm:col-span-2">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-navy shrink-0"></i>
+                                <span class="text-xs sm:text-sm font-bold text-navy">Problem Solving &amp; Cross-Industry Adaptability</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SKILLS & TOOLS (#skills) ==================== -->
+    <section id="skills" class="py-16 sm:py-20 border-b-2 border-navy/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header + Filter Pills -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelBlue/60 border border-navy/20 text-xs font-extrabold uppercase tracking-wider text-navy">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Capabilities &amp; Stack</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-navy mt-3">
+                        Skills &amp; Tools
+                    </h2>
+                    <p class="text-sm sm:text-base text-navy/75 mt-1.5">
+                        Ringkasan keahlian inti operasional, analisis data, rekrutmen, administrasi, dan pembuatan konten beserta perangkat kerja.
+                    </p>
+                </div>
+
+                <!-- Interactive Category Filter -->
+                <div class="flex flex-wrap gap-2" id="skillFilterBar">
+                    <button type="button" data-filter="all" class="skill-filter-btn active px-3.5 py-2 rounded-xl bg-navy text-cream text-xs font-bold border border-navy transition-all">
+                        Semua (6)
+                    </button>
+                    <button type="button" data-filter="ops" class="skill-filter-btn px-3.5 py-2 rounded-xl bg-creamDark hover:bg-pastelBlue/60 text-navy text-xs font-bold border border-navy/20 transition-all">
+                        Ops &amp; QC
+                    </button>
+                    <button type="button" data-filter="data" class="skill-filter-btn px-3.5 py-2 rounded-xl bg-creamDark hover:bg-pastelBlue/60 text-navy text-xs font-bold border border-navy/20 transition-all">
+                        Data &amp; Content
+                    </button>
+                    <button type="button" data-filter="people" class="skill-filter-btn px-3.5 py-2 rounded-xl bg-creamDark hover:bg-pastelBlue/60 text-navy text-xs font-bold border border-navy/20 transition-all">
+                        HR &amp; Admin
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6 Skills Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- 1. Cost & Inventory Control -->
+                <article data-category="ops" class="skill-card rounded-3xl bg-white/80 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-2xl bg-pastelBlue flex items-center justify-center font-black text-navy border border-navy/20">1</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-creamDark text-navy">Operations</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy mb-3">Cost &amp; Inventory Control</h3>
+                        <ul class="space-y-2 text-sm font-medium text-navy/85">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Monitor Cost</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Track Inventory</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Analyze Usage</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Minimize Waste</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Optimize Stock</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 2. Quality Control -->
+                <article data-category="ops" class="skill-card rounded-3xl bg-white/80 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-2xl bg-pastelBlue flex items-center justify-center font-black text-navy border border-navy/20">2</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-creamDark text-navy">Quality Assurance</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy mb-3">Quality Control</h3>
+                        <ul class="space-y-2 text-sm font-medium text-navy/85">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Product Quality</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Standard Compliance</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Defect Check</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Final Approval</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 3. Content Writing -->
+                <article data-category="data" class="skill-card rounded-3xl bg-white/80 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-2xl bg-pastelBlue flex items-center justify-center font-black text-navy border border-navy/20">3</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-creamDark text-navy">Creative &amp; Digital</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy mb-3">Content Writing</h3>
+                        <ul class="space-y-2 text-sm font-medium text-navy/85">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>SEO Basics</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Content Strategy</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Copywriting &amp; Scriptwriting</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Digital Marketing &amp; Editing</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 4. Data Analysis -->
+                <article data-category="data" class="skill-card rounded-3xl bg-white/80 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-2xl bg-pastelBlue flex items-center justify-center font-black text-navy border border-navy/20">4</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-creamDark text-navy">Analytics</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy mb-3">Data Analysis</h3>
+                        <ul class="space-y-2 text-sm font-medium text-navy/85">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Raw Data Processing &amp; Cleaning</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Spreadsheet, SQL &amp; Python Analysis</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Data Visualization &amp; Dashboarding</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Insight Generation &amp; Reporting</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 5. Recruitment -->
+                <article data-category="people" class="skill-card rounded-3xl bg-white/80 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-2xl bg-pastelBlue flex items-center justify-center font-black text-navy border border-navy/20">5</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-creamDark text-navy">Talent Acquisition</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy mb-3">Recruitment</h3>
+                        <ul class="space-y-2 text-sm font-medium text-navy/85">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Job Analysis &amp; Job Description</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Talent Sourcing &amp; CV Screening</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Candidate Interview &amp; Assessment</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Volunteer / Member Onboarding</span></li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 6. Administration -->
+                <article data-category="people" class="skill-card rounded-3xl bg-white/80 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-10 h-10 rounded-2xl bg-pastelBlue flex items-center justify-center font-black text-navy border border-navy/20">6</span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-creamDark text-navy">Documentation</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy mb-3">Administration</h3>
+                        <ul class="space-y-2 text-sm font-medium text-navy/85">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Inventory &amp; Stock Opname Records</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Member Data &amp; Identity Documents</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>SOP &amp; Operational Reporting</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-navy shrink-0"></i><span>Schedule &amp; Workflow Coordination</span></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Tools Bar (Halaman 4 PDF) -->
+            <div class="rounded-3xl bg-navy text-cream p-6 sm:p-8 border-2 border-navy shadow-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-pastelBlue">Productivity, Data &amp; Creative Stack</span>
+                        <h3 class="text-2xl sm:text-3xl font-black mt-1">Tools</h3>
+                    </div>
+                    <span class="text-xs font-medium text-cream/75">Digunakan dalam operasional harian, analisis data, desain, dan konten</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelBlue text-navy font-black flex items-center justify-center shrink-0">W</span>
+                        <div>
+                            <p class="font-bold text-sm">MS Word</p>
+                            <p class="text-[11px] text-cream/70">Documents &amp; SOP</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelMint text-navy font-black flex items-center justify-center shrink-0">X</span>
+                        <div>
+                            <p class="font-bold text-sm">Excel &amp; Sheets</p>
+                            <p class="text-[11px] text-cream/70">Tracker &amp; Data</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelRose text-navy font-black flex items-center justify-center shrink-0">P</span>
+                        <div>
+                            <p class="font-bold text-sm">PowerPoint</p>
+                            <p class="text-[11px] text-cream/70">Presentations</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelBlue text-navy font-black flex items-center justify-center shrink-0">C</span>
+                        <div>
+                            <p class="font-bold text-sm">Canva</p>
+                            <p class="text-[11px] text-cream/70">Design &amp; Deck</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelMint text-navy font-black flex items-center justify-center shrink-0">V</span>
+                        <div>
+                            <p class="font-bold text-sm">CapCut &amp; VN</p>
+                            <p class="text-[11px] text-cream/70">Video Editing</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelRose text-navy font-black flex items-center justify-center shrink-0">Z</span>
+                        <div>
+                            <p class="font-bold text-sm">Zoom &amp; Meet</p>
+                            <p class="text-[11px] text-cream/70">Interview &amp; Ops</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelBlue text-navy font-black flex items-center justify-center shrink-0">N</span>
+                        <div>
+                            <p class="font-bold text-sm">Notion</p>
+                            <p class="text-[11px] text-cream/70">Notes &amp; Planning</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelMint text-navy font-black flex items-center justify-center shrink-0">SQL</span>
+                        <div>
+                            <p class="font-bold text-sm">SQL &amp; Python</p>
+                            <p class="text-[11px] text-cream/70">Data Querying</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelRose text-navy font-black flex items-center justify-center shrink-0">in</span>
+                        <div>
+                            <p class="font-bold text-sm">LinkedIn</p>
+                            <p class="text-[11px] text-cream/70">Sourcing &amp; Network</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-pastelBlue text-navy font-black flex items-center justify-center shrink-0">AI</span>
+                        <div>
+                            <p class="font-bold text-sm">AI Assistants</p>
+                            <p class="text-[11px] text-cream/70">Research &amp; Draft</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. DATA ANALYST / CAPSTONE PROJECT (#data-analyst) ==================== -->
+    <section id="data-analyst" class="py-16 sm:py-20 border-b-2 border-navy/15 bg-creamDark/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Role & Key Learning -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelBlue text-navy text-xs font-extrabold uppercase tracking-wider border border-navy/20">
+                            <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                            <span>RevoU Tech Academy • 6 Months</span>
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-navy mt-3">
+                            Data Analyst
+                        </h2>
+                        <p class="text-sm text-navy/75 font-medium mt-1">
+                            Studi Independen Bersertifikat (SIB) — Kampus Merdeka
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl bg-white/85 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] space-y-4">
+                        <h3 class="text-lg font-extrabold text-navy flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5 text-navy"></i>
+                            <span>Key Learning &amp; Skills</span>
+                        </h3>
+                        <ul class="space-y-3 text-sm text-navy/85 leading-relaxed">
+                            <li>
+                                <strong class="font-bold text-navy">Raw Data Processing:</strong> Mengolah data mentah agar siap digunakan untuk analisis.
+                            </li>
+                            <li>
+                                <strong class="font-bold text-navy">Data Cleaning:</strong> Mengidentifikasi dan memperbaiki data yang duplikat, kosong, atau tidak konsisten.
+                            </li>
+                            <li>
+                                <strong class="font-bold text-navy">Data Analysis:</strong> Mengidentifikasi pola, tren, dan menghasilkan insight berdasarkan data.
+                            </li>
+                            <li>
+                                <strong class="font-bold text-navy">Data Visualization:</strong> Menyajikan hasil analisis melalui grafik, tabel, dan dashboard.
+                            </li>
+                            <li>
+                                <strong class="font-bold text-navy">Data Presentation:</strong> Menyampaikan hasil analisis dan insight secara sistematis dan mudah dipahami.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Direct Canva Dashboard CTA Card -->
+                    <a href="https://canva.link/fge15ao4ag1r6oq"
+                       target="_blank" rel="noopener noreferrer"
+                       class="group block rounded-3xl bg-navy text-cream p-6 border-2 border-navy shadow-[5px_5px_0px_#8EB8DC] hover:bg-navyLight transition-all">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="space-y-1.5">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pastelBlue text-navy">
+                                    <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+                                    <span>Interactive Dashboard</span>
+                                </span>
+                                <h3 class="text-xl font-black text-white">Buka Dashboard Canva</h3>
+                                <p class="text-xs text-cream/80 leading-relaxed">
+                                    Lihat visualisasi &amp; analisis lengkap Capstone Project — Video Games Sales.
+                                </p>
+                                <p class="text-[11px] text-pastelBlue font-mono break-all pt-1">
+                                    https://canva.link/fge15ao4ag1r6oq
+                                </p>
+                            </div>
+                            <span class="w-10 h-10 rounded-2xl bg-pastelBlue text-navy flex items-center justify-center shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Right Column: Capstone Project Showcase (Video Games Sales) -->
+                <div class="lg:col-span-7 rounded-3xl bg-white/85 border-2 border-navy p-6 sm:p-8 shadow-[5px_5px_0px_#1E2749] space-y-6">
+                    <div class="flex flex-wrap items-start justify-between gap-4 border-b border-navy/15 pb-4">
+                        <div>
+                            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-pastelBlue text-navy border border-navy/20">
+                                Capstone Project
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-black text-navy mt-2">
+                                Data Analytics Capstone Project — Video Games Sales
+                            </h3>
+                            <p class="text-xs sm:text-sm font-semibold text-navy/70 mt-1">
+                                Presented by: Group 19 - Team J • RevoU Tech Academy
+                            </p>
+                        </div>
+
+                        <a href="https://canva.link/fge15ao4ag1r6oq"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy hover:bg-navyLight text-cream font-bold text-xs sm:text-sm transition-all">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4 text-pastelBlue"></i>
+                            <span>Buka Dashboard Canva</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Summary Cards Matching Page 5 PDF -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-cream border border-navy/20 space-y-1.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-navy/65">Data Gathering &amp; Cleaning</h4>
+                            <p class="text-sm font-bold text-navy">Dataset Video Games Sales</p>
+                            <p class="text-xs text-navy/80 leading-relaxed">
+                                Menghapus nilai yang tidak relevan, menangani nilai kosong (missing values), serta mempertahankan record pertama pada data duplikat agar analisis akurat.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-cream border border-navy/20 space-y-1.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-navy/65">Project Background &amp; Problem</h4>
+                            <p class="text-sm font-bold text-navy">Penurunan Penjualan Global 3 Tahun Terakhir</p>
+                            <p class="text-xs text-navy/80 leading-relaxed">
+                                Bagaimana mengatasi penurunan penjualan video game global agar tidak berulang pada tahun-tahun mendatang berdasarkan tren platform, region, dan genre?
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Top Selling Game in Each Region Table (From Page 5 PDF) -->
+                    <div class="rounded-2xl overflow-hidden border-2 border-navy bg-cream">
+                        <div class="px-4 py-3 bg-navy text-cream flex items-center justify-between">
+                            <span class="text-xs sm:text-sm font-extrabold">Top Selling Game in Each Region</span>
+                            <span class="text-[11px] text-pastelBlue font-semibold">Sales (in millions)</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-pastelBlue/45 border-b border-navy/20 text-navy font-extrabold">
+                                        <th class="py-2.5 px-4">Region</th>
+                                        <th class="py-2.5 px-4">Game Name</th>
+                                        <th class="py-2.5 px-4 text-right">Sales (in millions)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-navy/15 font-medium text-navy">
+                                    <tr class="hover:bg-pastelBlue/20">
+                                        <td class="py-2.5 px-4 font-bold">NA</td>
+                                        <td class="py-2.5 px-4">Wii Sports</td>
+                                        <td class="py-2.5 px-4 text-right font-bold">41.36</td>
+                                    </tr>
+                                    <tr class="hover:bg-pastelBlue/20">
+                                        <td class="py-2.5 px-4 font-bold">EU</td>
+                                        <td class="py-2.5 px-4">Wii Sports</td>
+                                        <td class="py-2.5 px-4 text-right font-bold">28.96</td>
+                                    </tr>
+                                    <tr class="hover:bg-pastelBlue/20">
+                                        <td class="py-2.5 px-4 font-bold">Other</td>
+                                        <td class="py-2.5 px-4">Grand Theft Auto: San Andreas</td>
+                                        <td class="py-2.5 px-4 text-right font-bold">10.57</td>
+                                    </tr>
+                                    <tr class="hover:bg-pastelBlue/20">
+                                        <td class="py-2.5 px-4 font-bold">JP</td>
+                                        <td class="py-2.5 px-4">New Super Mario Bros.</td>
+                                        <td class="py-2.5 px-4 text-right font-bold">6.50</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="px-4 py-3 bg-pastelBlue/30 border-t border-navy/15 text-xs text-navy/90 leading-relaxed">
+                            <strong>Key Insight:</strong> <em>Wii Sports</em> memimpin penjualan di North America (NA) dan European Union (EU), sedangkan <em>Grand Theft Auto: San Andreas</em> lebih populer di region Other, dan <em>New Super Mario Bros.</em> menjadi pilihan utama di Jepang (JP).
+                        </div>
+                    </div>
+
+                    <!-- Optional Dashboard Screenshot Upload Slot -->
+                    <div class="rounded-2xl border-2 border-dashed border-navy/35 bg-cream/70 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <img id="dashboardPreviewImg"
+                                 src="https://placehold.co/160x100/1E2749/BFD7EA?text=Canva+Dashboard"
+                                 alt="Preview Dashboard Canva Video Games Sales"
+                                 class="w-28 h-16 object-cover rounded-xl border border-navy/20 cursor-pointer shrink-0"
+                                 onclick="openLightbox('dashboardPreviewImg', 'Dashboard Data Analysis — Video Games Sales')"
+                                 onerror="this.src='https://placehold.co/160x100/1E2749/BFD7EA?text=Dashboard'">
+                            <div>
+                                <p class="text-xs sm:text-sm font-extrabold text-navy">Tangkapan Layar Dashboard (Opsional)</p>
+                                <p class="text-xs text-navy/70">Klik unggah untuk memasang gambar screenshot dashboard atau buka langsung dashboard interaktif di Canva.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button"
+                                    onclick="triggerPhotoUpload('dashboardPreviewImg', 'Canva Dashboard Screenshot')"
+                                    class="px-3.5 py-2 rounded-xl bg-creamDark hover:bg-pastelBlue text-navy text-xs font-bold border border-navy/20 transition-colors">
+                                Unggah Gambar
+                            </button>
+                            <a href="https://canva.link/fge15ao4ag1r6oq"
+                               target="_blank" rel="noopener noreferrer"
+                               class="px-3.5 py-2 rounded-xl bg-navy text-cream hover:bg-navyLight text-xs font-bold transition-colors">
+                                Buka Canva
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. RECRUITMENT (#recruitment) ==================== -->
+    <section id="recruitment" class="py-16 sm:py-20 border-b-2 border-navy/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Responsibilities & Skills -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelBlue/65 border border-navy/20 text-xs font-extrabold uppercase tracking-wider text-navy">
+                            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                            <span>HelloCation Indonesia • 6 Months</span>
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-navy mt-3">
+                            Recruitment
+                        </h2>
+                        <p class="text-sm sm:text-base text-navy/75 font-medium mt-1">
+                            Talent Acquisition, Volunteer Hiring, Candidate Assessment, dan Onboarding Anggota.
+                        </p>
+                    </div>
+
+                    <div class="rounded-3xl bg-white/80 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749]">
+                        <h3 class="text-base font-extrabold uppercase tracking-wider text-navy/70 mb-4">Key Responsibilities &amp; Skills</h3>
+                        <ul class="space-y-3 text-sm text-navy/90 leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-navy mt-1 shrink-0"></i>
+                                <span><strong class="font-bold text-navy">Job Analysis:</strong> Menganalisis kebutuhan manpower dan posisi yang akan dibuka di setiap divisi.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-navy mt-1 shrink-0"></i>
+                                <span><strong class="font-bold text-navy">Job Description &amp; Qualification:</strong> Menyusun deskripsi pekerjaan serta kualifikasi kandidat.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-navy mt-1 shrink-0"></i>
+                                <span><strong class="font-bold text-navy">Talent Sourcing &amp; Headhunting:</strong> Mencari dan menjangkau kandidat potensial melalui LinkedIn dan platform rekrutmen lainnya.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-navy mt-1 shrink-0"></i>
+                                <span><strong class="font-bold text-navy">CV Screening:</strong> Menyeleksi CV berdasarkan kriteria dan kebutuhan posisi.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-navy mt-1 shrink-0"></i>
+                                <span><strong class="font-bold text-navy">Candidate Interview:</strong> Melakukan penilaian kandidat melalui proses wawancara dan evaluasi.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-navy mt-1 shrink-0"></i>
+                                <span><strong class="font-bold text-navy">Onboarding:</strong> Mengelola pengenalan anggota baru dan proses orientasi.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-navy mt-1 shrink-0"></i>
+                                <span><strong class="font-bold text-navy">Member Administration:</strong> Mengelola pendataan dan dokumen identitas anggota.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Documentation Cards Matching Page 6 PDF -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="rounded-2xl bg-white/85 border-2 border-navy p-4 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-pastelBlue text-navy">Talent Acquisition</span>
+                                <h4 class="font-extrabold text-sm text-navy mt-2">Staff of Talent Acquisition</h4>
+                                <p class="text-xs text-navy/75 mt-1 leading-relaxed">
+                                    Kolaborasi tim rekrutmen HelloCation (HCID) dalam perencanaan kebutuhan tim dan seleksi kandidat.
+                                </p>
+                            </div>
+                            <span class="text-[11px] font-bold text-navy/55 mt-3 block">HelloCation Indonesia</span>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/85 border-2 border-navy p-4 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-pastelMint text-navy">Hiring Campaign</span>
+                                <h4 class="font-extrabold text-sm text-navy mt-2">Urgently Hiring HCID 9.1</h4>
+                                <p class="text-xs text-navy/75 mt-1 leading-relaxed">
+                                    Publikasi program rekrutmen volunteer &amp; staf bersama jaringan partner komunitas serta edukasi.
+                                </p>
+                            </div>
+                            <span class="text-[11px] font-bold text-navy/55 mt-3 block">Sourcing &amp; Screening</span>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/85 border-2 border-navy p-4 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-pastelRose text-navy">Orientation</span>
+                                <h4 class="font-extrabold text-sm text-navy mt-2">Onboarding 2.0</h4>
+                                <p class="text-xs text-navy/75 mt-1 leading-relaxed">
+                                    <em>"Ignite the Purpose, Embrace the Journey"</em> — penyambutan dan penyelarasan visi anggota baru.
+                                </p>
+                            </div>
+                            <span class="text-[11px] font-bold text-navy/55 mt-3 block">Member Onboarding</span>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Onboarding Session Card -->
+                    <div class="rounded-3xl bg-creamDark/80 border-2 border-navy p-5 shadow-[4px_4px_0px_#1E2749]">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-navy">Virtual Onboarding &amp; Committee Session</span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy text-cream">One Vision, One Direction</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-navy/80 leading-relaxed">
+                            Koordinasi daring bersama panitia, operator, dan peserta onboarding untuk memastikan kelancaran orientasi, administrasi anggota, dan kesiapan divisi sejak hari pertama.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CONTENT PRODUCTION (#content) ==================== -->
+    <section id="content" class="py-16 sm:py-20 border-b-2 border-navy/15 bg-creamDark/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelBlue text-navy text-xs font-extrabold uppercase tracking-wider border border-navy/20">
+                        <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+                        <span>Brand Ambassador &amp; Independent Creator</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-navy mt-3">
+                        Content Production
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                    <span class="px-3.5 py-2 rounded-xl bg-white/85 border border-navy/20 text-navy">
+                        Brand Ambassador — HelloCation (6 Months)
+                    </span>
+                    <span class="px-3.5 py-2 rounded-xl bg-navy text-cream">
+                        Independent Content Creator — Kata Paman (@pamsss_archv / @hi_paman)
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Responsibilities & Workflow -->
+                <div class="lg:col-span-6 rounded-3xl bg-white/85 border-2 border-navy p-6 sm:p-7 shadow-[4px_4px_0px_#1E2749]">
+                    <h3 class="text-lg font-extrabold text-navy mb-4">Key Responsibilities &amp; Skills</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-navy/85">
+                        <div class="p-3.5 rounded-2xl bg-cream border border-navy/15">
+                            <p class="font-extrabold text-navy">Content Planning</p>
+                            <p class="text-xs mt-1 leading-relaxed">Menentukan topik, tujuan, dan content pillars sesuai arah kanal.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-navy/15">
+                            <p class="font-extrabold text-navy">Content Research</p>
+                            <p class="text-xs mt-1 leading-relaxed">Melakukan riset topik dan mengumpulkan referensi konten relevan.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-navy/15">
+                            <p class="font-extrabold text-navy">Content Drafting</p>
+                            <p class="text-xs mt-1 leading-relaxed">Menyusun ide dan kerangka konten sesuai target audiens.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-navy/15">
+                            <p class="font-extrabold text-navy">Script &amp; Copywriting</p>
+                            <p class="text-xs mt-1 leading-relaxed">Menulis script video, caption, dan konten berbasis teks dengan gaya bahasa yang sesuai.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-navy/15">
+                            <p class="font-extrabold text-navy">Content Review</p>
+                            <p class="text-xs mt-1 leading-relaxed">Melakukan evaluasi dan revisi sebelum publikasi.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-navy/15">
+                            <p class="font-extrabold text-navy">Video Editing</p>
+                            <p class="text-xs mt-1 leading-relaxed">Mengedit video sesuai konsep dan kebutuhan konten.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-navy/15">
+                            <p class="font-extrabold text-navy">Publishing</p>
+                            <p class="text-xs mt-1 leading-relaxed">Mengelola proses publikasi di media sosial secara konsisten.</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-navy/15">
+                            <p class="font-extrabold text-navy">Content Evaluation</p>
+                            <p class="text-xs mt-1 leading-relaxed">Menganalisis performa konten, audience engagement, dan efektivitas strategi konten.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics & Channels Highlight (From Page 7 PDF) -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="rounded-3xl bg-navy text-cream p-6 sm:p-7 border-2 border-navy shadow-md space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-pastelBlue">Content Performance &amp; Analytics</span>
+                            <i data-lucide="trending-up" class="w-5 h-5 text-pastelBlue"></i>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                                <p class="text-xs text-cream/75 font-semibold">Total Viewers</p>
+                                <p class="text-2xl sm:text-3xl font-black text-pastelBlue mt-1">136.7K</p>
+                                <p class="text-[11px] text-cream/65 mt-0.5">Periode Analytics</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+                                <p class="text-xs text-cream/75 font-semibold">New Viewers</p>
+                                <p class="text-2xl sm:text-3xl font-black text-pastelMint mt-1">121K</p>
+                                <p class="text-[11px] text-cream/65 mt-0.5">Audience Reach</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 space-y-2">
+                            <div class="flex items-center justify-between text-xs font-semibold">
+                                <span>Viewer Insights — Female</span>
+                                <span class="text-pastelBlue font-bold">74%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+                                <div class="h-full bg-pastelBlue rounded-full" style="width: 74%;"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-cream/75 pt-1">
+                                <span>Male: 24%</span>
+                                <span>Other: 2%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <a href="https://www.tiktok.com/@pamsss_archv"
+                           target="_blank" rel="noopener noreferrer"
+                           class="rounded-2xl bg-white/85 border-2 border-navy p-4 hover:bg-pastelBlue/30 transition-colors">
+                            <p class="text-xs font-extrabold text-navy/60 uppercase">TikTok Creator</p>
+                            <p class="text-base font-black text-navy mt-1">@pamsss_archv</p>
+                            <p class="text-xs text-navy/75 mt-1">Paman versi Introvert • 45.8K+ Likes • Edukasi karier &amp; refleksi.</p>
+                        </a>
+
+                        <a href="https://www.tiktok.com/@hi_paman"
+                           target="_blank" rel="noopener noreferrer"
+                           class="rounded-2xl bg-white/85 border-2 border-navy p-4 hover:bg-pastelBlue/30 transition-colors">
+                            <p class="text-xs font-extrabold text-navy/60 uppercase">TikTok Storytelling</p>
+                            <p class="text-base font-black text-navy mt-1">@hi_paman</p>
+                            <p class="text-xs text-navy/75 mt-1">Paman versi suka nulis • 25.6K+ Likes • Konten narasi &amp; tulisan.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. MANAGEMENT OPERATIONAL & INVENTORY CONTROL (#operations) ==================== -->
+    <section id="operations" class="py-16 sm:py-20 border-b-2 border-navy/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelBlue/65 border border-navy/20 text-xs font-extrabold uppercase tracking-wider text-navy">
+                        <i data-lucide="utensils-crossed" class="w-3.5 h-3.5"></i>
+                        <span>PT Richeese Kuliner Indonesia • 1 Tahun 2 Bulan</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-navy mt-3">
+                        Management Operational &amp; Inventory Control
+                    </h2>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-navy/75 bg-creamDark px-4 py-2 rounded-xl border border-navy/15">
+                    Floor Management • QC • Stock Opname • Cost Control
+                </span>
+            </div>
+
+            <!-- Operational Responsibilities Card -->
+            <div class="rounded-3xl bg-white/85 border-2 border-navy p-6 sm:p-8 shadow-[5px_5px_0px_#1E2749]">
+                <h3 class="text-lg font-extrabold text-navy mb-5 flex items-center gap-2">
+                    <i data-lucide="clipboard-check" class="w-5 h-5 text-navy"></i>
+                    <span>Key Responsibilities &amp; Skills — Richeese Factory</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-navy/85">
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Daily Operational Management</p>
+                        <p class="text-xs mt-1 leading-relaxed">Mengelola aktivitas operasional harian dan memastikan standar kerja berjalan sesuai prosedur.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Inventory Management</p>
+                        <p class="text-xs mt-1 leading-relaxed">Mengontrol persediaan bahan baku, penggunaan barang, dan ketersediaan stok.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Stock Opname</p>
+                        <p class="text-xs mt-1 leading-relaxed">Melakukan perhitungan fisik stok serta menganalisis selisih persediaan.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Teamwork &amp; Leadership</p>
+                        <p class="text-xs mt-1 leading-relaxed">Mengarahkan, mengoordinasikan, dan mengevaluasi kinerja tim.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Quality Control (QC)</p>
+                        <p class="text-xs mt-1 leading-relaxed">Memastikan kualitas produk, bahan baku, dan proses produksi sesuai standar.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Facility Maintenance</p>
+                        <p class="text-xs mt-1 leading-relaxed">Memantau kondisi fasilitas, peralatan, dan kebutuhan perawatan outlet.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Work Instruction &amp; SOP Implementation</p>
+                        <p class="text-xs mt-1 leading-relaxed">Memastikan penerapan WI dan SOP serta melakukan pengawasan kepatuhan tim.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Customer Satisfaction</p>
+                        <p class="text-xs mt-1 leading-relaxed">Menangani keluhan pelanggan dan memastikan standar pelayanan tetap terjaga.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-navy/15">
+                        <p class="font-extrabold text-navy">Cost Control</p>
+                        <p class="text-xs mt-1 leading-relaxed">Memantau penggunaan bahan baku dan biaya operasional untuk menjaga efisiensi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory & Stock Control Management (Page 9 PDF) -->
+            <div class="rounded-3xl bg-creamDark/70 border-2 border-navy p-6 sm:p-8 shadow-[5px_5px_0px_#1E2749] space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-navy/65">Spreadsheet &amp; Stock Control System</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-navy mt-1">Inventory &amp; Stock Control Management</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+                        <span class="px-3 py-1 rounded-lg bg-navy text-cream">DOI</span>
+                        <span class="px-3 py-1 rounded-lg bg-pastelBlue text-navy border border-navy/20">DESEMBER</span>
+                        <span class="px-3 py-1 rounded-lg bg-pastelMint text-navy border border-navy/20">OPNAME</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Gain Or Loss Tracker -->
+                    <div class="rounded-2xl bg-white/90 border-2 border-navy/25 p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-base font-black text-navy">Gain Or Loss Tracker</h4>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-creamDark text-navy">Control Fix Item</span>
+                        </div>
+                        <p class="text-xs text-navy/75">
+                            Pelacakan rekonsiliasi stok sistem vs aktual harian/bulanan (Kode Material, Name Material, UoM, Stock SO, GR TF, GR PO/WMS DC, GI TF, Waste, Sold, Stock Closing, Sub Total, Value).
+                        </p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm font-medium text-navy/90 pt-1">
+                            <li><strong class="font-bold">Sold:</strong> Qty item terjual / keluar.</li>
+                            <li><strong class="font-bold">Stock Closing:</strong> Stock Actual saat itu.</li>
+                            <li><strong class="font-bold">Value:</strong> Selisih stock by sistem dengan stock actual.</li>
+                            <li><strong class="font-bold">GR:</strong> Goods Receipt (Barang Masuk).</li>
+                            <li><strong class="font-bold">GI:</strong> Goods Issue (Barang Keluar).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Day Of Inventory (DOI) Tracker -->
+                    <div class="rounded-2xl bg-white/90 border-2 border-navy/25 p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-base font-black text-navy">Day Of Inventory Tracker</h4>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastelRose text-navy">Limit &lt; 30 Days</span>
+                        </div>
+                        <p class="text-xs text-navy/75">
+                            Pemantauan estimasi ketahanan stok harian dan rekomendasi order sebelum stok menipis (Material Code, Material Description, UoM, Usage, SOH, DOI (Day), Order, DOI After Order, Status).
+                        </p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm font-medium text-navy/90 pt-1">
+                            <li><strong class="font-bold">GAP:</strong> Daily Usage / selisih stok per periode.</li>
+                            <li><strong class="font-bold">SOH:</strong> Stock On Hand (stok tersedia).</li>
+                            <li><strong class="font-bold">Usage:</strong> Penggunaan / pemakaian barang.</li>
+                            <li><strong class="font-bold">DOI:</strong> Jumlah hari barang habis.</li>
+                            <li><strong class="font-bold">Status:</strong> Kategori barang otomatis <span class="px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold text-xs">LIMIT</span> jika DOI di bawah 30 hari, dan <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-xs">AMAN</span> jika mencukupi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CERTIFICATIONS & ACHIEVEMENTS (#certifications) ==================== -->
+    <section id="certifications" class="py-16 sm:py-20 border-b-2 border-navy/15 bg-creamDark/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelBlue text-navy text-xs font-extrabold uppercase tracking-wider border border-navy/20">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    <span>Credentials &amp; Awards</span>
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-navy mt-3">
+                    Certifications &amp; Achievements
+                </h2>
+                <p class="text-sm sm:text-base text-navy/75 mt-1.5">
+                    Sertifikat kompetensi, prestasi akademik &amp; vokal, pelatihan manajemen operasional, serta diseminasi ilmiah.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1 -->
+                <article class="rounded-3xl bg-white/85 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastelBlue text-navy">Prestasi Akademik</span>
+                            <span class="text-xs font-bold text-navy/60">2018/2019</span>
+                        </div>
+                        <h3 class="text-lg font-black text-navy">Peringkat 1 Kelas 12 UPW</h3>
+                        <p class="text-sm font-semibold text-navy/75 mt-1">SMK Negeri 1 Kedawung</p>
+                        <p class="text-xs text-navy/80 mt-2.5 leading-relaxed">
+                            Piagam Penghargaan atas pencapaian Peringkat 1 di kelas 12 Usaha Perjalanan Wisata (UPW) pada acara Purnasiswa Tahun Pelajaran 2018/2019.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 2 -->
+                <article class="rounded-3xl bg-white/85 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastelMint text-navy">English Proficiency</span>
+                            <span class="text-xs font-bold text-navy/60">Score 480</span>
+                        </div>
+                        <h3 class="text-lg font-black text-navy">English Proficiency Test</h3>
+                        <p class="text-sm font-semibold text-navy/75 mt-1">Universitas Indraprasta PGRI</p>
+                        <p class="text-xs text-navy/80 mt-2.5 leading-relaxed">
+                            Meraih Total Score <strong>480</strong> (Level: <strong>Upper-Intermediate</strong>) melalui Lembaga Pengembangan Bahasa UNINDRA (Listening 57, Structure 42, Reading 45).
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 3 -->
+                <article class="rounded-3xl bg-white/85 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastelRose text-navy">Presenter / Speaker</span>
+                            <span class="text-xs font-bold text-navy/60">17 Juli 2024</span>
+                        </div>
+                        <h3 class="text-lg font-black text-navy">Sertifikat Penyaji Diseminasi Nasional VI</h3>
+                        <p class="text-sm font-semibold text-navy/75 mt-1">Universitas LIA</p>
+                        <p class="text-xs text-navy/80 mt-2.5 leading-relaxed">
+                            Tampil sebagai penyaji pada Diseminasi Nasional VI bertema <em>"Peran Linguistik dalam Penerjemahan dan Pembelajaran Bahasa"</em> (17 Juli 2024).
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 4 -->
+                <article class="rounded-3xl bg-white/85 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastelBlue text-navy">Tech Academy • SIB</span>
+                            <span class="text-xs font-bold text-navy/60">82/100 (A)</span>
+                        </div>
+                        <h3 class="text-lg font-black text-navy">Data &amp; Software Engineering Certificate</h3>
+                        <p class="text-sm font-semibold text-navy/75 mt-1">RevoU Tech Academy (Kampus Merdeka)</p>
+                        <p class="text-xs text-navy/80 mt-2.5 leading-relaxed">
+                            Menyelesaikan program Studi Independen Bersertifikat (14 Agustus – 31 Desember 2023) dengan nilai akhir <strong>82 out of 100 (A)</strong>.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 5 -->
+                <article class="rounded-3xl bg-white/85 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastelMint text-navy">Juara 1</span>
+                            <span class="text-xs font-bold text-navy/60">Tahun 2023</span>
+                        </div>
+                        <h3 class="text-lg font-black text-navy">Juara 1 Lomba Voice Over</h3>
+                        <p class="text-sm font-semibold text-navy/75 mt-1">Comchestra Tahun 2023</p>
+                        <p class="text-xs text-navy/80 mt-2.5 leading-relaxed">
+                            Sertifikat Penghargaan Juara 1 Lomba Voice Over dalam ajang Comchestra 7th Tahun 2023.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 6 -->
+                <article class="rounded-3xl bg-white/85 border-2 border-navy p-6 shadow-[4px_4px_0px_#1E2749] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-pastelRose text-navy">Training</span>
+                            <span class="text-xs font-bold text-navy/60">Agt–Nov 2025</span>
+                        </div>
+                        <h3 class="text-lg font-black text-navy">Management Trainee for Floor Manager</h3>
+                        <p class="text-sm font-semibold text-navy/75 mt-1">Richeese Factory</p>
+                        <p class="text-xs text-navy/80 mt-2.5 leading-relaxed">
+                            Certificate of Training atas kompetensi Management Trainee for Floor Manager periode <strong>25 Agustus 2025 s.d. 24 November 2025</strong> (Bandung).
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. SOCIAL MEDIA (#social) ==================== -->
+    <section id="social" class="py-16 sm:py-20 border-b-2 border-navy/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelBlue/65 border border-navy/20 text-xs font-extrabold uppercase tracking-wider text-navy">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                    <span>Connect &amp; Follow</span>
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-navy mt-3">
+                    Sosial Media
+                </h2>
+                <p class="text-sm sm:text-base text-navy/75 mt-2">
+                    Kunjungi kanal media sosial dan profil profesional Taufik Hendrawan secara langsung.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Instagram Card -->
+                <a href="https://www.instagram.com/hndrwn_tfk"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-3xl bg-navy text-cream p-6 sm:p-7 border-2 border-navy shadow-[5px_5px_0px_#8EB8DC] hover:bg-navyLight transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="w-12 h-12 rounded-2xl bg-pastelRose text-navy flex items-center justify-center">
+                                <i data-lucide="instagram" class="w-6 h-6"></i>
+                            </span>
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 text-pastelBlue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                        <h3 class="text-2xl font-black underline decoration-pastelBlue underline-offset-4">Instagram</h3>
+                        <p class="text-sm font-bold text-pastelBlue mt-2">@hndrwn_tfk</p>
+                        <p class="text-xs text-cream/80 mt-2 leading-relaxed">
+                            Aktivitas harian, dokumentasi proyek, serta konten seputar kreativitas dan keseharian.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-bold text-pastelBlue">
+                        <span>Buka Instagram</span>
+                        <span>instagram.com/hndrwn_tfk</span>
+                    </div>
+                </a>
+
+                <!-- TikTok Card -->
+                <div class="rounded-3xl bg-navy text-cream p-6 sm:p-7 border-2 border-navy shadow-[5px_5px_0px_#8EB8DC] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="w-12 h-12 rounded-2xl bg-pastelMint text-navy flex items-center justify-center">
+                                <i data-lucide="video" class="w-6 h-6"></i>
+                            </span>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-pastelBlue">2 Akun</span>
+                        </div>
+                        <h3 class="text-2xl font-black underline decoration-pastelBlue underline-offset-4">TikTok</h3>
+                        <p class="text-xs text-cream/80 mt-2 leading-relaxed">
+                            Konten edukasi karier, tips LinkedIn &amp; job search, serta tulisan/narasi kreatif.
+                        </p>
+
+                        <div class="mt-4 space-y-2.5">
+                            <a href="https://www.tiktok.com/@pamsss_archv"
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors text-xs font-bold">
+                                <span>@pamsss_archv (Pamannn)</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-pastelBlue"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@hi_paman"
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors text-xs font-bold">
+                                <span>@hi_paman (Paman)</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5 text-pastelBlue"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-bold text-pastelBlue">
+                        <span>45.8K+ &amp; 25.6K+ Likes</span>
+                        <span>tiktok.com/@pamsss_archv</span>
+                    </div>
+                </div>
+
+                <!-- LinkedIn Card -->
+                <a href="https://www.linkedin.com/in/taufik-hendrawan-753b48206"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-3xl bg-navy text-cream p-6 sm:p-7 border-2 border-navy shadow-[5px_5px_0px_#8EB8DC] hover:bg-navyLight transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="w-12 h-12 rounded-2xl bg-pastelBlue text-navy flex items-center justify-center">
+                                <i data-lucide="linkedin" class="w-6 h-6"></i>
+                            </span>
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 text-pastelBlue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </div>
+                        <h3 class="text-2xl font-black underline decoration-pastelBlue underline-offset-4">LinkedIn</h3>
+                        <p class="text-sm font-bold text-pastelBlue mt-2">Taufik Hendrawan</p>
+                        <p class="text-xs text-cream/80 mt-2 leading-relaxed">
+                            Profil profesional lengkap: F&amp;B &amp; Tourism Industry, Quality Control, Data Analysis, Digital Content Creator, dan HR.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-bold text-pastelBlue">
+                        <span>Buka Profil LinkedIn</span>
+                        <span>linkedin.com/in/taufik-hendrawan-753b48206</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. CONTACT / PENUTUP (#contact) ==================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-creamDark/45">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Graduation Portrait + Navy Triangle / Pinwheel Pattern -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <!-- Navy Triangle / Pinwheel Accent (Halaman 12 PDF) -->
+                        <div class="col-span-4 sm:col-span-4">
+                            <div class="aspect-square w-full rounded-2xl border-2 border-navy navy-pinwheel shadow-[4px_4px_0px_#1E2749]"
+                                 title="Aksen Geometris Navy"></div>
+                            <p class="text-[11px] font-bold text-navy/65 mt-2 text-center">Navy Geometry</p>
+                        </div>
+
+                        <!-- Graduation Portrait -->
+                        <div class="col-span-8 sm:col-span-8">
+                            <div class="relative rounded-3xl bg-cream border-2 border-navy p-3 shadow-[6px_6px_0px_#1E2749]">
+                                <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-creamDark/60 border border-navy/15 group cursor-pointer"
+                                     onclick="triggerPhotoUpload('contactPhoto', 'Storykuphoto - Taufik - Unindra-02322.png')"
+                                     title="Klik untuk mengganti foto kontak">
+                                    <img id="contactPhoto"
+                                         src="Storykuphoto - Taufik - Unindra-02322.png"
+                                         alt="Foto Wisuda Taufik Hendrawan Tersenyum Memegang Toga"
+                                         class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                                         onerror="handleImageFallback(this, 'Wisuda Taufik\nLet\'s Work Together', '360x480')">
+                                    <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 bg-navy/90 text-cream px-3 py-1.5 rounded-xl text-[10px] font-semibold">
+                                        <span class="truncate">Unindra-02322.png</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-pastelBlue text-navy font-bold shrink-0">Ganti</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2.5 flex items-center justify-between px-1">
+                                    <button type="button"
+                                            onclick="openLightbox('contactPhoto', 'Let\'s Work Together — Taufik Hendrawan')"
+                                            class="inline-flex items-center gap-1 text-xs font-bold text-navy hover:underline">
+                                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                        <span>Perbesar Foto</span>
+                                    </button>
+                                    <span class="text-[11px] font-bold text-navy/70">Open to Work</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Let's Work Together + Active Contact Links -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pastelBlue text-navy text-xs font-extrabold uppercase tracking-wider border border-navy/20">
+                            <i data-lucide="handshake" class="w-3.5 h-3.5"></i>
+                            <span>Collaboration &amp; Career Opportunities</span>
+                        </span>
+                        <h2 class="text-4xl sm:text-6xl font-black tracking-tight text-navy mt-3 leading-tight">
+                            Let's work<br>together
+                        </h2>
+                        <p class="text-sm sm:text-base text-navy/80 mt-3 max-w-xl leading-relaxed">
+                            Terbuka untuk peluang kerja penuh waktu, proyek analisis data, operasional &amp; kontrol inventori, rekrutmen, maupun kolaborasi pembuatan konten.
+                        </p>
+                    </div>
+
+                    <!-- Direct Contact Cards -->
+                    <div class="space-y-4">
+                        <!-- Email Link -->
+                        <div class="rounded-2xl bg-white/90 border-2 border-navy p-4 sm:p-5 shadow-[4px_4px_0px_#1E2749] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <span class="w-11 h-11 rounded-2xl bg-pastelBlue text-navy flex items-center justify-center shrink-0 border border-navy/20">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-extrabold uppercase tracking-wider text-navy/60">Email</p>
+                                    <a href="mailto:Freedaytaufik@gmail.com"
+                                       class="text-base sm:text-lg font-black text-navy hover:underline break-all">
+                                        Freedaytaufik@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <a href="mailto:Freedaytaufik@gmail.com"
+                                   class="px-3.5 py-2 rounded-xl bg-navy text-cream hover:bg-navyLight text-xs font-bold transition-colors">
+                                    Kirim Email
+                                </a>
+                                <button type="button"
+                                        onclick="copyToClipboard('Freedaytaufik@gmail.com', 'Email berhasil disalin!')"
+                                        class="px-3 py-2 rounded-xl bg-creamDark hover:bg-pastelBlue text-navy text-xs font-bold border border-navy/20 transition-colors">
+                                    Salin
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Curriculum Vitae Link -->
+                        <div class="rounded-2xl bg-white/90 border-2 border-navy p-4 sm:p-5 shadow-[4px_4px_0px_#1E2749] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <span class="w-11 h-11 rounded-2xl bg-pastelMint text-navy flex items-center justify-center shrink-0 border border-navy/20">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-extrabold uppercase tracking-wider text-navy/60">Curriculum Vitae</p>
+                                    <a href="https://drive.google.com/file/d/1EUBpu48lirSaEvNLyBXYOzCya2vpNkzC/view?usp=drivesdk"
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="text-base sm:text-lg font-black text-navy hover:underline inline-flex items-center gap-1.5">
+                                        <span>Taufik Hendrawan (Google Drive)</span>
+                                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="https://drive.google.com/file/d/1EUBpu48lirSaEvNLyBXYOzCya2vpNkzC/view?usp=drivesdk"
+                               target="_blank" rel="noopener noreferrer"
+                               class="px-4 py-2.5 rounded-xl bg-pastelBlue hover:bg-pastelBlueDeep text-navy text-xs font-extrabold border border-navy/20 transition-colors shrink-0 text-center">
+                                Buka CV
+                            </a>
+                        </div>
+
+                        <!-- Phone / WhatsApp Link -->
+                        <div class="rounded-2xl bg-white/90 border-2 border-navy p-4 sm:p-5 shadow-[4px_4px_0px_#1E2749] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <span class="w-11 h-11 rounded-2xl bg-pastelRose text-navy flex items-center justify-center shrink-0 border border-navy/20">
+                                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-extrabold uppercase tracking-wider text-navy/60">Phone / WhatsApp</p>
+                                    <a href="https://wa.me/6285172173008"
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="text-base sm:text-lg font-black text-navy hover:underline">
+                                        +6285-172-173-008
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <a href="https://wa.me/6285172173008"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-navy text-cream hover:bg-navyLight text-xs font-bold transition-colors">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-pastelBlue"></i>
+                                    <span>Chat WhatsApp</span>
+                                </a>
+                                <a href="tel:+6285172173008"
+                                   class="px-3 py-2 rounded-xl bg-creamDark hover:bg-pastelBlue text-navy text-xs font-bold border border-navy/20 transition-colors">
+                                    Telepon
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy text-cream py-8 border-t-2 border-navy">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center sm:text-left">
+                <p class="font-extrabold text-sm text-white">Taufik Hendrawan</p>
+                <p class="text-cream/70 mt-0.5">Portfolio Presentation • Cream, Navy &amp; Pastel Blue Edition</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 font-semibold text-pastelBlue">
+                <a href="https://drive.google.com/file/d/1EUBpu48lirSaEvNLyBXYOzCya2vpNkzC/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="hover:underline">CV</a>
+                <a href="https://canva.link/fge15ao4ag1r6oq" target="_blank" rel="noopener noreferrer" class="hover:underline">Dashboard Canva</a>
+                <a href="https://www.linkedin.com/in/taufik-hendrawan-753b48206" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn</a>
+                <a href="https://www.instagram.com/hndrwn_tfk" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
+                <a href="https://wa.me/6285172173008" target="_blank" rel="noopener noreferrer" class="hover:underline">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div id="lightboxModal"
+         class="fixed inset-0 z-50 hidden bg-navy/85 backdrop-blur-sm items-center justify-center p-4"
+         onclick="closeLightboxOnBackdrop(event)">
+        <div class="relative max-w-3xl w-full rounded-3xl bg-cream border-2 border-navy p-4 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-navy/15">
+                <h3 id="lightboxCaption" class="text-sm sm:text-base font-extrabold text-navy">Pratinjau Gambar</h3>
+                <button type="button" onclick="closeLightbox()" aria-label="Tutup Pratinjau"
+                        class="p-2 rounded-xl bg-creamDark hover:bg-pastelBlue text-navy border border-navy/20 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="mt-4 flex items-center justify-center max-h-[72vh] overflow-hidden rounded-2xl bg-creamDark/60">
+                <img id="lightboxImage" src="" alt="Pratinjau Gambar" class="max-h-[70vh] w-auto object-contain rounded-xl">
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION BOX ==================== -->
+    <div id="toastBox"
+         class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-navy text-cream text-xs sm:text-sm font-bold shadow-xl border border-pastelBlue/40">
+        <i data-lucide="check-circle" class="w-4 h-4 text-pastelBlue shrink-0"></i>
+        <span id="toastMessage">Tersalin!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Mobile navigation toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Skill category filter logic
+        const filterButtons = document.querySelectorAll('.skill-filter-btn');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach((b) => {
+                    b.classList.remove('active', 'bg-navy', 'text-cream', 'border-navy');
+                    b.classList.add('bg-creamDark', 'text-navy', 'border-navy/20');
+                });
+
+                btn.classList.add('active', 'bg-navy', 'text-cream', 'border-navy');
+                btn.classList.remove('bg-creamDark', 'border-navy/20');
+
+                skillCards.forEach((card) => {
+                    const cat = card.getAttribute('data-category');
+                    if (filter === 'all' || cat === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Fallback gambar jika file lokal belum berada di folder yang sama
+        function handleImageFallback(imgElement, labelText, dimensions) {
+            if (imgElement.dataset.fallbackApplied) return;
+            imgElement.dataset.fallbackApplied = 'true';
+            const encodedText = encodeURIComponent(labelText);
+            imgElement.src = `https://placehold.co/${dimensions}/ECE6D8/1E2749?text=${encodedText}`;
+        }
+
+        // Fitur klik untuk mengunggah/mengganti foto secara langsung di browser
+        let activeTargetImgId = null;
+        const photoUploadInput = document.getElementById('photoUploadInput');
+
+        function triggerPhotoUpload(targetImgId, labelInfo) {
+            activeTargetImgId = targetImgId;
+            if (photoUploadInput) {
+                photoUploadInput.value = '';
+                photoUploadInput.click();
+            }
+            if (labelInfo) {
+                showToast(`Pilih file gambar untuk: ${labelInfo}`);
+            }
+        }
+
+        if (photoUploadInput) {
+            photoUploadInput.addEventListener('change', (event) => {
+                try {
+                    const file = event.target.files && event.target.files[0];
+                    if (!file || !activeTargetImgId) return;
+
+                    const targetImg = document.getElementById(activeTargetImgId);
+                    if (!targetImg) return;
+
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        targetImg.src = e.target.result;
+                        targetImg.dataset.fallbackApplied = '';
+                        showToast('Foto berhasil diperbarui di halaman!');
+                    };
+                    reader.readAsDataURL(file);
+                } catch (err) {
+                    showToast('Gagal memuat gambar. Coba file lain.');
+                }
+            });
+        }
+
+        // Lightbox Modal Controls
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+
+        function openLightbox(sourceImgId, captionText) {
+            const sourceImg = document.getElementById(sourceImgId);
+            if (!sourceImg || !lightboxModal || !lightboxImage) return;
+
+            lightboxImage.src = sourceImg.src;
+            lightboxImage.alt = sourceImg.alt || captionText;
+            if (lightboxCaption) {
+                lightboxCaption.textContent = captionText || 'Pratinjau Gambar';
+            }
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            if (!lightboxModal) return;
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+        }
+
+        function closeLightboxOnBackdrop(event) {
+            if (event.target === lightboxModal) {
+                closeLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Toast Helper & Clipboard Copy
+        let toastTimeout = null;
+        function showToast(message) {
+            const toastBox = document.getElementById('toastBox');
+            const toastMessage = document.getElementById('toastMessage');
+            if (!toastBox || !toastMessage) return;
+
+            toastMessage.textContent = message;
+            toastBox.classList.remove('hidden');
+            toastBox.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('hidden');
+                toastBox.classList.remove('flex');
+            }, 2600);
+        }
+
+        function copyToClipboard(text, successMsg) {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(successMsg || 'Tersalin ke clipboard!');
+            } catch (err) {
+                showToast('Tidak dapat menyalin otomatis.');
+            }
+        }
+    </script>
+</body>
+</html>
